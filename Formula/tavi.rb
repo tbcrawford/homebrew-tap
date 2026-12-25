@@ -4,8 +4,8 @@
 class Tavi < Formula
   desc "Answer your Slack messages with an agent in T3 Code"
   homepage "https://github.com/tbcrawford/tavi"
-  url "https://github.com/tbcrawford/tavi/releases/download/v0.4.0/tavi-0.4.0-macos-arm64.tar.gz"
-  sha256 "740cf5775b858a97930fe2828c015937e3c99818aea163eaab548e368f8d36cf"
+  url "https://github.com/tbcrawford/tavi/releases/download/v0.5.0/tavi-0.5.0-macos-arm64.tar.gz"
+  sha256 "ec13f24eb7f3707573dd34954bce10e76f0a72aa54aab0ed8e351a84fcad92dd"
   license "MIT"
 
   depends_on arch: :arm64
@@ -13,6 +13,7 @@ class Tavi < Formula
 
   def install
     bin.install "tavi"
+    generate_completions_from_executable(bin/"tavi", "completions")
   end
 
   def caveats
