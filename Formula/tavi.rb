@@ -4,8 +4,9 @@
 class Tavi < Formula
   desc "Answer your Slack messages with an agent in T3 Code"
   homepage "https://github.com/tbcrawford/tavi"
-  url "https://github.com/tbcrawford/tavi/releases/download/v0.3.0/tavi-0.3.0-macos-arm64.tar.gz"
-  sha256 "b4120067f32d4582e4f33c545c246ed6743643bf3e1ab2b3ccc428b7e6fba04a"
+  url "https://github.com/tbcrawford/tavi/releases/download/v0.4.0/tavi-0.4.0-macos-arm64.tar.gz"
+  sha256 "740cf5775b858a97930fe2828c015937e3c99818aea163eaab548e368f8d36cf"
+  license "MIT"
 
   depends_on arch: :arm64
   depends_on macos: :sequoia
@@ -19,14 +20,14 @@ class Tavi < Formula
       To set up tavi and its background service:
         #{opt_bin}/tavi init
 
-      The service runs a copy in ~/.local/bin, which `brew upgrade` does not
-      change. After each upgrade, update the copy and restart the service:
+      After `brew upgrade`, the service restarts itself with the new version.
+
+      A service set up by tavi 0.3.0 or earlier, or without Homebrew, runs a copy
+      in ~/.local/bin instead. Switch it over once, with the full path, because
+      plain `tavi` may be that copy:
         #{opt_bin}/tavi install
 
-      Use the full path: if ~/.local/bin comes first on your PATH, plain `tavi`
-      is the old copy.
-
-      Before `brew uninstall tavi`, remove the service and the copy:
+      Before `brew uninstall tavi`, remove the service:
         #{opt_bin}/tavi uninstall
     EOS
   end
